@@ -109,8 +109,8 @@ permissions:
   contents: read
 
 env:
-  DEVICE_NAME: "samsung_m11"
-  DEVICE_CODENAME: "m11q"
+  DEVICE_NAME: "samsung_a02s"
+  DEVICE_CODENAME: "a02q"
 
   KERNEL_NAME: "${{ inputs.kernel_name }}"
   # The workflow's selected Git ref is also the kernel source branch.
@@ -129,7 +129,7 @@ env:
   CUSTOM_CMDS: "CLANG_TRIPLE=aarch64-linux-gnu-"
   EXTRA_CMDS: "LD_LIBRARY_PATH=$GITHUB_WORKSPACE/clang-custom/lib64 DTC_EXT=$GITHUB_WORKSPACE/device_kernel/tools/dtc CONFIG_BUILD_ARM64_DT_OVERLAY=y LOCALVERSION=-$KERNEL_NAME${{ inputs.enable_nethunter && '-NH' || '' }} ${{ inputs.clang_profile == 'ZyC Clang 14.0.6' && 'KCFLAGS=-gdwarf-4' || '' }}"
 
-  KERNEL_SOURCE: "https://github.com/Kazera62/samsung_M11_sdm450.git"
+  KERNEL_SOURCE: "https://github.com/Mamadreza132/samsung_A02s_sdm450.git"
 
   CLANG_SOURCE: "${{ inputs.clang_profile == 'Proton Clang' && 'https://github.com/kdrag0n/proton-clang.git' || inputs.clang_profile == 'ZyC Clang 14.0.6' && 'https://github.com/ZyCromerZ/Clang/releases/download/14.0.6-20261011-release/Clang-14.0.6-20261011.tar.gz' || inputs.clang_profile == 'ZyC Clang 12.0.1' && 'https://github.com/ZyCromerZ/Clang/releases/download/12.0.1-20230207-release/Clang-12.0.1-20230207.tar.gz' || inputs.clang_profile == 'Neutron Clang 14.0.0' && 'https://github.com/tw3akslow/neutron-toolchain.git' || inputs.clang_profile == 'Neutron Clang 24.0.0git' && 'https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman' || inputs.clang_profile == 'Neutron Clang 19.0.0git' && 'https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman' || 'https://github.com/LineageOS/android_prebuilts_clang_kernel_linux-x86_clang-r416183b.git' }}"
   CLANG_BRANCH: "${{ inputs.clang_profile == 'Proton Clang' && 'master' || inputs.clang_profile == 'Neutron Clang 14.0.0' && 'Neutron-14' || 'lineage-20.0' }}"
@@ -141,7 +141,7 @@ env:
   GCC_32_SOURCE: "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9.git"
   GCC_32_BRANCH: "lineage-19.1"
 
-  DEFCONFIG_NAME: "a11q_open_defconfig"
+  DEFCONFIG_NAME: "a02q_open_defconfig"
 
   # Follow the latest BakaSU main branch for both BakaSU root modes.
   KERNELSU_AUTO_GET: "${{ inputs.root != 'Non-root' && 'true' || 'false' }}"
@@ -155,7 +155,7 @@ env:
   SUSFS_PATCH_FIXED: "${{ inputs.root == 'BakaSU + SUSFS' && 'inline_samsung_49_compat' || '' }}"
 
   # Always use the user's own AnyKernel3 repository.
-  AK3_SOURCE: "https://github.com/Kazera62/AnyKernel3.git"
+  AK3_SOURCE: "https://github.com/Mamadreza132/AnyKernel3_A02s.git"
   AK3_BRANCH: "master"
   PACK_METHOD: "AnyKernel3"
   PACK_KMODULES: "false"
@@ -168,7 +168,7 @@ env:
 
 jobs:
   build:
-    name: Samsung Galaxy M11 / A11 (SDM450)
+    name: Samsung Galaxy A02s (SDM450)
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -798,7 +798,7 @@ jobs:
 
           echo "Non-root cleanup passed: no KernelSU integration remains."
 
-      - name: Use Kazera62 AnyKernel3
+      - name: Use AnyKernel3_A02s
         shell: bash
         run: |
           set -euo pipefail
@@ -1953,7 +1953,7 @@ jobs:
 
               report=$(cat <<EOF
           Kernel: $KERNEL_NAME
-          Device: Samsung Galaxy M11/A11
+          Device: Samsung Galaxy A02s
           Kernel: $BUILT_KERNEL_RELEASE
           Root: $ROOT_VERSION
           BakaSU Version: $BAKASU_VERSION (code $BAKASU_VERSION_CODE)
