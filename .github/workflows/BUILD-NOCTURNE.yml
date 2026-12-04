@@ -1903,7 +1903,7 @@ jobs:
             echo
             echo "| Field | Value |"
             echo "|---|---|"
-            echo "| Device | Samsung Galaxy M11 / A11 (SDM450) |"
+            echo "| Device | Samsung Galaxy A02s (SDM450) |"
             echo "| Kernel name | $KERNEL_NAME |"
             echo "| Kernel release | $kernel_release |"
             echo "| Source branch | $KERNEL_BRANCH |"
