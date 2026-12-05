@@ -81,7 +81,7 @@ on:
         description: "TCP congestion control: general-purpose performance first; BBR is the default (best choice varies by network)"
         required: true
         type: choice
-        default: bic
+        default: bbr
         options:
           - bbr
           - cubic
