@@ -159,7 +159,7 @@ env:
   AK3_BRANCH: "master"
   PACK_METHOD: "AnyKernel3"
   PACK_KMODULES: "false"
-  ROM_TEXT: "${{ inputs.kernel_name }}"
+  ROM_TEXT: "${{ inputs.kernel_name }}-${{ inputs.root == 'Non-root' && 'nonroot' || (inputs.root == 'BakaSU + SUSFS' && 'bakasu-susfs' || 'bakasu') }}"
   PYTHON_VERSION: "3"
   HOOK_METHOD: "syscall"
 
@@ -1781,6 +1781,28 @@ jobs:
             echo "::error::ZIP does not contain Image.gz-dtb."
             exit 1
           }
+
+          entries="$(unzip -Z1 "$zip_path")"
+
+          # Installer files that must be in the ZIP.
+          for required in anykernel.sh \
+                          META-INF/com/google/android/update-binary \
+                          META-INF/com/google/android/updater-script \
+                          tools/ak3-core.sh tools/magiskboot tools/busybox; do
+            grep -Fxq "$required" <<< "$entries" || {
+              echo "::error::ZIP is missing $required."
+              exit 1
+            }
+          done
+
+          # AnyKernel3 flashes these to the phone as well. This installer is kernel-only,
+          # so stop the build instead of shipping one by accident.
+          unexpected='^(dt|dtb|dtbo|recovery_dtbo)$|^[^/]+\.img$|\.ko$'
+          if grep -Eq "$unexpected" <<< "$entries"; then
+            echo "::error::ZIP contains files that would be flashed or installed:"
+            grep -E "$unexpected" <<< "$entries"
+            exit 1
+          fi
 
           echo "Package validation passed: $PACK_NAME"
 
